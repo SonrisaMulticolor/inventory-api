@@ -49,7 +49,7 @@ public class MainPrueba {
 
     public static void usandoMethodReferences(){
 
-        
+        System.out.println("prueba");
 
     }
 
