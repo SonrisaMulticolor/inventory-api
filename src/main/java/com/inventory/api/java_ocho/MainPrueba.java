@@ -144,7 +144,12 @@ public class MainPrueba {
             10, 20, 30, 40, 50
         );
 
-        
+        int sumatoria = numbers.stream()
+                            .reduce(0, (a, b) -> a + b);
+
+        System.out.println(sumatoria);
+
+        //TERMINA LOS OTROS DOS PUNTOS DEL EJERCICIO
 
     }
 
