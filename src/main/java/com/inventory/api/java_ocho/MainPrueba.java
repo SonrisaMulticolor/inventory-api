@@ -1,8 +1,11 @@
 package com.inventory.api.java_ocho;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 public class MainPrueba {
 
@@ -49,14 +52,38 @@ public class MainPrueba {
 
     public static void usandoMethodReferences(){
 
-        System.out.println("prueba");
+        Consumer<String> imprimir = System.out::println;
+        Function<String, Integer> obtenerLongitud = String::length;
+        Function<String, Integer> convertirCadena = Integer::parseInt;
+        Supplier<ArrayList<String>> crearLista = ArrayList::new;
+
+        imprimir.accept("mensaje de prueba referenciado");
+
+        Integer longitudCadena = obtenerLongitud.apply("unicornio");
+        System.out.println("Longitud de unicornio es : " + longitudCadena);
+
+        Integer numeroConvertido = convertirCadena.apply("345");
+        System.out.println("345 + 60 es: " + (numeroConvertido + 60));
+
+        List<String> listaCreada = crearLista.get();
+        System.out.println(listaCreada);
+
+    }
+
+    public static void usandoStreams(){
+
+        List<Integer> numbers = List.of(
+            4, 7, 10, 15, 20, 25, 30, 35, 40
+        );
+
+        
 
     }
 
     public static void main(String[] args) {
 
         
-        interfacesGenericas();
+        usandoMethodReferences();
         
         
     }
