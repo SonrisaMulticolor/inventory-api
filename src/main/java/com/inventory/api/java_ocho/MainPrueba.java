@@ -1,4 +1,4 @@
-package com.inventory.api.java_nuevo;
+package com.inventory.api.java_ocho;
 
 import java.util.function.Consumer;
 import java.util.function.Function;

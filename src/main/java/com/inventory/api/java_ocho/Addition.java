@@ -1,4 +1,4 @@
-package com.inventory.api.java_nuevo;
+package com.inventory.api.java_ocho;
 
 public class Addition implements Calculator{
 
