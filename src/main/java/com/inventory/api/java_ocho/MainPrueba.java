@@ -1,6 +1,7 @@
 package com.inventory.api.java_ocho;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -76,6 +77,73 @@ public class MainPrueba {
             4, 7, 10, 15, 20, 25, 30, 35, 40
         );
 
+        List<Integer> evenNumbers = numbers
+                                        .stream()
+                                        .filter(number -> number % 2 == 0)
+                                        .toList();
+        System.out.println(evenNumbers);
+
+        List<Integer> numbersByTwo = numbers
+                                        .stream()
+                                        .map(number -> number * 2)
+                                        .toList();
+
+        System.out.println(numbersByTwo);
+
+        List<Integer> gt15toSquare = numbers
+                                        .stream()
+                                        .filter(number -> number > 15)
+                                        .map(number -> number * number)
+                                        .toList();
+
+        System.out.println(gt15toSquare);
+
+    }
+
+    public static void usandoMasOperadores(){
+
+        List<Integer> numbers = List.of(
+            12, 5, 8, 12, 20, 3, 8, 15, 25, 5
+        );
+
+        List<Integer> sortedNumbers = numbers.stream()
+                                        .sorted()
+                                        .toList();
+
+        System.out.println(sortedNumbers);
+
+        List<Integer> uniqueNumbers = numbers.stream()
+                                        .distinct()
+                                        .toList();
+
+        System.out.println(uniqueNumbers);
+
+        List<Integer> reverseNumbers = numbers.stream()
+                                            .sorted(Comparator.reverseOrder())
+                                            .toList();
+
+        System.out.println(reverseNumbers);
+
+        numbers.stream()
+                .filter(number -> number > 10)
+                .forEach(System.out::println);
+
+        List<Integer> uniqueGreaterThanTen = numbers.stream()
+                                                .distinct()
+                                                .filter(number -> number > 10)
+                                                .sorted()
+                                                .toList();
+
+        System.out.println(uniqueGreaterThanTen);
+
+    }
+
+    public static void usandoReduce(){
+
+        List<Integer> numbers = List.of(
+            10, 20, 30, 40, 50
+        );
+
         
 
     }
@@ -83,7 +151,7 @@ public class MainPrueba {
     public static void main(String[] args) {
 
         
-        usandoMethodReferences();
+       
         
         
     }
