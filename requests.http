@@ -1,0 +1,105 @@
+### Create product
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+    "name": "Laptop",
+    "sku": "LAP-001",
+    "price": 15000.00,
+    "stock": 10
+}
+
+
+### Create product
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+    "name": "axe",
+    "sku": "MOX-333",
+    "price": 300.00,
+    "stock": 23
+}
+
+### Valid product
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+    "name": "Monitor",
+    "sku": "MON-003",
+    "price": 4500.00,
+    "stock": 5
+}
+
+### Invalid price
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+    "name": "Monitor",
+    "sku": "MON-004",
+    "price": -4500.00,
+    "stock": 5
+}
+
+### Invalid name and stock
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+    "name": "   ",
+    "sku": "MON-005",
+    "price": 4500.00,
+    "stock": -5
+}
+
+
+### Create product
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+    "name": "Mouse",
+    "sku": "MOU-001",
+    "price": 350.00,
+    "stock": 20
+}
+
+### Get all products
+GET http://localhost:8080/api/v1/products
+
+
+### Get product by id
+GET http://localhost:8080/api/v1/products/3
+
+### Error get product by id
+GET http://localhost:8080/api/v1/products/2
+
+### Update product
+PUT http://localhost:8080/api/v1/products/4
+Content-Type: application/json
+
+{
+  "name": "Monitor Samsung",
+  "sku": "KEY-002",
+  "price": 5200.00,
+  "stock": 8
+}
+
+### Delete product
+DELETE http://localhost:8080/api/v1/products/999
+
+
+### Get with page
+GET http://localhost:8080/api/v1/products?page=0&size=100
+
+### Sort by price
+GET http://localhost:8080/api/v1/products?sort=price,asc
+
+### Pagination and sort by price
+GET http://localhost:8080/api/v1/products?page=0&size=2&sort=price,desc
+
+
+http://localhost:8080/swagger-ui.html
+http://localhost:8080/v3/api-docs
