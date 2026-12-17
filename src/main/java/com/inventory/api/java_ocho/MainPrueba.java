@@ -1,14 +1,18 @@
 package com.inventory.api.java_ocho;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+
+import com.inventory.api.entity.Product;
 
 public class MainPrueba {
 
@@ -195,14 +199,47 @@ public class MainPrueba {
 
     public static void usandoGroupingYPartitioning(){
 
-        
+        List<Product> products = List.of(
+            new Product("Laptop", "ELEC-001", new BigDecimal("15000"), 5),
+            new Product("Mouse", "ELEC-002", new BigDecimal("500"), 20),
+            new Product("Keyboard", "ELEC-003", new BigDecimal("1200"), 10),
+            new Product("Desk", "FURN-001", new BigDecimal("3500"), 3),
+            new Product("Chair", "FURN-002", new BigDecimal("2500"), 8),
+            new Product("Monitor", "ELEC-004", new BigDecimal("4000"), 15)
+        );
+
+        Map<String, List<Product>> groupedProducts = products.stream()
+                                                            .collect(Collectors.groupingBy(
+                                                                product -> product.getSku().substring(0, 4)
+                                                            ));
+
+        System.out.println(groupedProducts);
+
+        Map<Boolean, List<Product>> partitionedProducts = products.stream()
+                                                            .collect(Collectors.partitioningBy(
+                                                                product -> product.getStock() < 10
+                                                            ));
+
+        System.out.println(partitionedProducts);
+
+
+        products.stream()
+                .collect(Collectors.groupingBy(
+                    product -> product.getSku().substring(0, 4)
+                ))
+                .forEach((sku, _products) -> {
+                    System.out.println(sku);
+                    _products.forEach(_product -> {
+                        System.out.println(_product.getName());
+                    });
+                });
 
     }
 
     public static void main(String[] args) {
 
         
-        usandoCollectors();
+        usandoGroupingYPartitioning();
         
         
     }
