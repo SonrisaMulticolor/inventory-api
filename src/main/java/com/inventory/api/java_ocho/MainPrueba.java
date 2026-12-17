@@ -3,10 +3,12 @@ package com.inventory.api.java_ocho;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 public class MainPrueba {
 
@@ -149,14 +151,58 @@ public class MainPrueba {
 
         System.out.println(sumatoria);
 
-        //TERMINA LOS OTROS DOS PUNTOS DEL EJERCICIO
+        
+        int producto = numbers.stream()
+                            .reduce(1, (a, b) -> a * b);
+
+        System.out.println(producto);
+
+        int sumatoriaMayorVeinte = numbers.stream()
+                                    .filter(number -> number > 20)
+                                    .reduce(0, (a, b) -> a + b);
+
+        System.out.println(sumatoriaMayorVeinte);
+
+    }
+
+    public static void usandoCollectors(){
+
+        List<Integer> numbers = List.of(
+            5, 10, 15, 20, 25, 30, 35, 40
+        );
+
+        List<String> names = List.of(
+            "Ana", "Luis", "Pedro", "Ana", "María"
+        );
+
+        Set<Integer> uniqueNumbers = numbers.stream()
+                                        .collect(Collectors.toSet());
+
+        System.out.println(uniqueNumbers);
+
+        String joinedNames = names.stream()
+                                .collect(Collectors.joining(" - "));
+
+        System.out.println(joinedNames);
+                                
+        long greatherThanTwenty = numbers.stream()
+                                    .filter(number -> number > 20)
+                                    .collect(Collectors.counting());
+
+        System.out.println(greatherThanTwenty);
+
+    }
+
+    public static void usandoGroupingYPartitioning(){
+
+        
 
     }
 
     public static void main(String[] args) {
 
         
-       
+        usandoCollectors();
         
         
     }
